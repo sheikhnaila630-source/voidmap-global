@@ -1,0 +1,6 @@
+{
+  "name": "VOIDMAP — The Global Blindspot & Unbuilt Engine",
+  "description": "Intelligence engine for mapping global blindspots, rescuing shelved breakthroughs, and sealing original human ideas.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

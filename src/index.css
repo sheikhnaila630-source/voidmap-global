@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-obsidian-950: #07080B;
+  --color-obsidian-900: #0D0F15;
+  --color-obsidian-850: #131620;
+  --color-obsidian-800: #1A1E2B;
+
+  --color-champagne-300: #F3DFB9;
+  --color-champagne-400: #E5C384;
+  --color-champagne-500: #D4A857;
+  --color-champagne-600: #B58938;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #07080B;
+    color: #F4F4F6;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+.ambient-glow {
+  background-color: #07080B;
+  background-image: radial-gradient(circle at 50% 0%, rgba(212, 168, 87, 0.09) 0%, rgba(7, 8, 11, 0) 65%);
+}
+
+@keyframes wavePulse {
+  0%, 100% {
+    transform: scaleY(0.3);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.voice-bar {
+  transform-origin: center;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.speaking .voice-bar:nth-child(1) { animation: wavePulse 0.9s ease-in-out infinite 0.0s; }
+.speaking .voice-bar:nth-child(2) { animation: wavePulse 0.7s ease-in-out infinite 0.15s; }
+.speaking .voice-bar:nth-child(3) { animation: wavePulse 1.0s ease-in-out infinite 0.3s; }
+.speaking .voice-bar:nth-child(4) { animation: wavePulse 0.65s ease-in-out infinite 0.1s; }
+.speaking .voice-bar:nth-child(5) { animation: wavePulse 0.85s ease-in-out infinite 0.25s; }
+.speaking .voice-bar:nth-child(6) { animation: wavePulse 0.75s ease-in-out infinite 0.05s; }
+.speaking .voice-bar:nth-child(7) { animation: wavePulse 0.95s ease-in-out infinite 0.2s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .speaking .voice-bar {
+    animation: none !important;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #07080B;
+}
+::-webkit-scrollbar-thumb {
+  background: #252A3A;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #D4A857;
+}
